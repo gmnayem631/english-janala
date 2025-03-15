@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>English Janala</title>
+
+    <!-- Importing google fonts -->
+    <!-- English Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bangla Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Importing font awesome -->
+    <script
+      src="https://kit.fontawesome.com/b398c8b3fb.js"
+      crossorigin="anonymous"
+    ></script>
+
+    <!-- Importing DaisyUI -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@5"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Internal CSS -->
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+      }
+      .tiro-bangla {
+        font-family: "Tiro Bangla", serif;
+      }
+      header {
+        background-color: rgb(194 194 194 / 30%);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <header
+      class="navbar backdrop-blur-[40px] border border-[rgb(198,189,189)] py-5"
+    >
+      <nav class="w-11/12 mx-auto flex justify-between">
+        <!-- Navigation bar text content -->
+        <div class="flex items-center justify-center">
+          <p class="font-semibold text-xl">English</p>
+          <img src="./assets/logo.png" alt="" />
+          <p class="tiro-bangla text-xl">জানালা</p>
+        </div>
+
+        <!-- Navigation bar buttons -->
+        <div class="flex gap-4">
+          <button
+            class="btn rounded-md px-5 py-3 border border-[rgb(66,42,213)] text-[rgb(66,42,213)] hover:bg-[rgb(66,42,213)] hover:text-white bg-transparent"
+          >
+            <i class="fa fa-circle-question"></i>
+            FAQ
+          </button>
+          <button
+            class="btn rounded-md px-5 py-3 border border-[rgb(66,42,213)] text-[rgb(66,42,213)] hover:bg-[rgb(66,42,213)] hover:text-white bg-transparent"
+          >
+            <i class="fa fa-book-open"></i>
+            Learn
+          </button>
+          <button
+            class="btn rounded-md px-5 py-3 border border-[rgb(66,42,213)] text-[rgb(66,42,213)] hover:bg-[rgb(66,42,213)] hover:text-white bg-transparent"
+          >
+            <i class="fa fa-arrow-right-from-bracket"></i>
+            Logout
+          </button>
+        </div>
+      </nav>
+    </header>
+  </body>
+</html>
