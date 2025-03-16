@@ -43,6 +43,21 @@ function displayWord(words) {
   const wordContainer = document.getElementById("words-container");
   wordContainer.innerHTML = ``;
 
+  if (words.length === 0) {
+    wordContainer.innerHTML = `
+    <div class="error-message col-span-full text-center flex flex-col justify-center items-center py-20 gap-4">
+            <img class="w-24 h-24" src="./assets/alert-error.png" alt="" />
+            <p class="text-sm hind-siliguri text-[#79716B]">
+              এই Lesson এ এখনো কোন Vocabulary যুক্ত করা হয়নি।
+            </p>
+            <h2 class="hind-siliguri text-3xl font-medium text-[#292524]">
+              নেক্সট Lesson এ যান
+            </h2>
+     </div>
+    `;
+    return;
+  }
+
   for (let word of words) {
     const wordCard = document.createElement("div");
     wordCard.innerHTML = `
