@@ -6,6 +6,14 @@ function loadLessonBtnCategories() {
   );
 }
 
+// Load the words
+
+function loadWords() {
+  fetch("https://openapi.programming-hero.com/api/words/all")
+    .then((response) => response.json())
+    .then((data) => displayWord(data.data));
+}
+
 function displayCategory(categories) {
   // access the container
   const btnContainer = document.getElementById("lesson-btn-container");
@@ -23,9 +31,46 @@ function displayCategory(categories) {
   }
 }
 
+function displayWord(words) {
+  const wordContainer = document.getElementById("words-container");
+
+  for (let word of words) {
+    const wordCard = document.createElement("div");
+    wordCard.innerHTML = `
+     <div
+            class="card flex flex-col justify-center p-10 gap-5 bg-white rounded-xl"
+          >
+            <div class="card-content text-center flex flex-col gap-4">
+              <h2 class="font-bold text-3xl text-black">${word.word}</h2>
+              <p class="font-medium text-xl text-black">
+                Meaning /Pronunciation
+              </p>
+              <h2 class="hind-siliguri font-semibold text-3xl">
+                "${word.pronunciation}"
+              </h2>
+            </div>
+            <div class="buttons flex justify-between">
+              <button class="btn bg-[#1a91ff1a] rounded-lg">Details</button>
+              <button class="btn bg-[#1a91ff1a] rounded-lg">Sound</button>
+            </div>
+          </div>
+    `;
+    wordContainer.append(wordCard);
+  }
+}
+
+loadWords();
 loadLessonBtnCategories();
 
 // Button Category
 // {id: 101,
 // level_no: 1,
 // lessonName: 'Basic Vocabulary'}
+
+// {
+//     "id": 1,
+//     "level": 3,
+//     "word": "Abundant",
+//     "meaning": null,
+//     "pronunciation": "অবানডান্ট"
+// }
