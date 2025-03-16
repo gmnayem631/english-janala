@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -59,12 +59,13 @@
 
         <!-- Navigation bar buttons -->
         <div class="flex gap-4">
-          <button
+          <a
             class="btn rounded-md px-5 py-3 border border-[rgb(66,42,213)] text-[rgb(66,42,213)] hover:bg-[rgb(66,42,213)] hover:text-white bg-transparent"
+            href="#faq"
           >
             <i class="fa fa-circle-question"></i>
             FAQ
-          </button>
+          </a>
           <button
             class="btn rounded-md px-5 py-3 border border-[rgb(66,42,213)] text-[rgb(66,42,213)] hover:bg-[rgb(66,42,213)] hover:text-white bg-transparent"
           >
@@ -133,39 +134,113 @@
           >
             <input type="radio" name="my-accordion-3" checked="checked" />
             <div class="collapse-title font-semibold">
-              How do I create an account?
+              1. What is the difference between var, let, and const?
             </div>
             <div class="collapse-content text-sm">
-              Click the "Sign Up" button in the top right corner and follow the
-              registration process.
+              <ul>
+                <li>
+                  var is function-scoped, mutable, and it can be reassigned.
+                </li>
+                <li>
+                  let is block-scoped, reassignment is possible but
+                  redeclaration is not allowed. It is mutable.
+                </li>
+                <li>
+                  const is block-scoped, reassigned or redeclaration is not
+                  possible, const is immutable.
+                </li>
+              </ul>
             </div>
           </div>
           <div
-            class="collapse collapse-plus bg-base-100 border border-base-300"
+            class="collapse collapse-plus bg-[#F8F8F8] border border-base-300"
           >
             <input type="radio" name="my-accordion-3" />
             <div class="collapse-title font-semibold">
-              I forgot my password. What should I do?
+              2. What is the difference between map(), forEach(), and filter()?
             </div>
             <div class="collapse-content text-sm">
-              Click on "Forgot Password" on the login page and follow the
-              instructions sent to your email.
+              <ul>
+                <li>map() creates and returns a new array.</li>
+                <li>
+                  forEach() acts as a loop over elements and and creates an
+                  array. But it does not return a new array.
+                </li>
+                <li>filter() creates a new array based on a condition.</li>
+              </ul>
             </div>
           </div>
           <div
-            class="collapse collapse-plus bg-base-100 border border-base-300"
+            class="collapse collapse-plus bg-[#F8F8F8] border border-base-300"
           >
             <input type="radio" name="my-accordion-3" />
             <div class="collapse-title font-semibold">
-              How do I update my profile information?
+              3. What are arrow functions, and how are they different from
+              regular functions?
             </div>
             <div class="collapse-content text-sm">
-              Go to "My Account" settings and select "Edit Profile" to make
-              changes.
+              Arrow functions are the shorter form of regular functions in
+              JavaScript and is stored in a variable. It can return without
+              blocks {}, whereas we must explicitly use blocks in regular
+              functions in order to run operations.
+            </div>
+          </div>
+          <div
+            class="collapse collapse-plus bg-[#F8F8F8] border border-base-300"
+          >
+            <input type="radio" name="my-accordion-3" />
+            <div class="collapse-title font-semibold">
+              4. How do JavaScript Promises work?
+            </div>
+            <div class="collapse-content text-sm">
+              Promises in JavaScript are indicators of success or failure of an
+              asynchronous operation. A promise can be either pending,
+              fulfilled, or rejected.
+            </div>
+          </div>
+          <div
+            class="collapse collapse-plus bg-[#F8F8F8] border border-base-300"
+          >
+            <input type="radio" name="my-accordion-3" />
+            <div class="collapse-title font-semibold">
+              5.How does closure work in JavaScript?
+            </div>
+            <div class="collapse-content text-sm">
+              A closure occurs when a function, inside a nested function, has
+              access to its outer scope.
             </div>
           </div>
         </div>
       </section>
     </main>
+
+    <!-- Footer Section -->
+    <footer
+      class="footer sm:footer-horizontal p-16 mt-48 border-t-3 border-t-[rgb(255,235,235)] flex justify-between"
+    >
+      <aside>
+        <div class="flex items-center justify-center">
+          <p class="font-semibold text-xl">English</p>
+          <img src="./assets/logo.png" alt="" />
+          <p class="tiro-bangla text-xl">জানালা</p>
+        </div>
+        <p class="hind-siliguri font-medium text-xl">ইংরেজি শিখুন সহজে</p>
+        <p class="text-base">Providing ED-Tech Applications since 2025</p>
+      </aside>
+      <nav>
+        <h6 class="footer-title">Follow Us</h6>
+        <div class="flex items-center gap-4">
+          <a>
+            <img src="./assets/fb-thumb.png" alt="" />
+          </a>
+          <a>
+            <img src="./assets/youtube-thumb.png" alt="" />
+          </a>
+          <a>
+            <img src="./assets/instagram-thumb.png" alt="" />
+          </a>
+        </div>
+      </nav>
+    </footer>
   </body>
 </html>
