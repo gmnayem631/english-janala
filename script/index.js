@@ -1,3 +1,11 @@
+// active class removing
+function removeActiveClass() {
+  const activeButtons = document.getElementsByClassName("active");
+  for (let btn of activeButtons) {
+    btn.classList.remove("active");
+  }
+}
+
 // lesson buttons categories
 function loadLessonBtnCategories() {
   // fetch the data
@@ -19,7 +27,12 @@ function loadWordByLevel(id) {
   const url = `https://openapi.programming-hero.com/api/level/${id}`;
   fetch(url)
     .then((response) => response.json())
-    .then((data) => displayWord(data.data));
+    .then((data) => {
+      removeActiveClass();
+      const clickedButton = document.getElementById(`btn-${id}`);
+      clickedButton.classList.add("active");
+      displayWord(data.data);
+    });
 }
 
 function displayCategory(categories) {
@@ -30,7 +43,7 @@ function displayCategory(categories) {
   for (let cat of categories) {
     const categoryDiv = document.createElement("div");
     categoryDiv.innerHTML = `
-    <button onclick="loadWordByLevel(${cat.level_no})" class="btn px-4 py-7 text-[#422AD5] border border-[rgb(66,42,213)] rounded-md hover:bg-[#422AD5] hover:text-white">   
+    <button id="btn-${cat.level_no}" onclick="loadWordByLevel(${cat.level_no})" class="btn px-4 py-7 text-[#422AD5] border border-[rgb(66,42,213)] rounded-md hover:bg-[#422AD5] hover:text-white">   
         <i class="fa fa-book-open"></i>
         ${cat.lessonName}
     </button>
