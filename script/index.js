@@ -1,3 +1,12 @@
+// show loader
+function showLoader() {
+  document.getElementById("loader").classList.remove("hidden");
+}
+function hideLoader() {
+  document.getElementById("loader").classList.add("hidden");
+  document.getElementById("words-container").classList.remove("hidden");
+}
+
 // active class removing
 function removeActiveClass() {
   const activeButtons = document.getElementsByClassName("active");
@@ -24,6 +33,7 @@ function loadWords() {
 
 // load words by levels
 function loadWordByLevel(id) {
+  showLoader();
   const url = `https://openapi.programming-hero.com/api/level/${id}`;
   fetch(url)
     .then((response) => response.json())
@@ -45,14 +55,21 @@ function loadWordDetails(id) {
 const displayWordDetails = (wordDetails) => {
   document.getElementById("word_details").showModal();
   const detailContainer = document.getElementById("details-container");
+  const msgNull =
+    wordDetails.meaning === null ? "অর্থ নেই" : wordDetails.meaning;
+  //   const msgUndef =
+  //     wordDetails.synonyms === undefined ? "" : wordDetails.synonyms;
   detailContainer.innerHTML = `
     <div>
         <h2 class="text-2xl font-bold my-3">${wordDetails.word} (<i class="fa-solid fa-microphone"></i> : ${wordDetails.pronunciation})</h2>
         <p class="font-bold mb-3">Meaning</p>
-        <p class="mb-3">${wordDetails.meaning}</p>
+        <p class="mb-3">${msgNull}</p>
         <p class="font-bold mb-3">Example</p>
         <p class="mb-3">${wordDetails.sentence}</p>
         <p class="font-bold mb-3">সমার্থক শব্দগুলো</p>
+        <div class="flex">
+            <button class="btn">${msgUndef}</button>
+        </div>
     </div>
   `;
 };
@@ -95,6 +112,8 @@ function displayWord(words) {
 
   for (let word of words) {
     const wordCard = document.createElement("div");
+
+    const msg = word.meaning === null ? "অর্থ নেই" : word.meaning;
     wordCard.innerHTML = `
      <div
             class="card flex flex-col justify-center p-10 gap-5 bg-white rounded-xl"
@@ -105,7 +124,7 @@ function displayWord(words) {
                 Meaning /Pronunciation
               </p>
               <h2 class="hind-siliguri font-semibold text-3xl">
-                "${word.pronunciation}"
+                "${msg} / ${word.pronunciation}"
               </h2>
             </div>
             <div class="buttons flex justify-between">
@@ -117,6 +136,7 @@ function displayWord(words) {
     `;
     wordContainer.append(wordCard);
   }
+  hideLoader();
 }
 
 loadLessonBtnCategories();

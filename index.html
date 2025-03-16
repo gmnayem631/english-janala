@@ -47,12 +47,16 @@
         background: rgb(66, 42, 213);
         color: white;
       }
+      .hide {
+        display: none;
+      }
     </style>
   </head>
   <body>
     <!-- Navigation Bar -->
     <header
-      class="navbar backdrop-blur-[40px] border border-[rgb(198,189,189)] py-5"
+      id="navbar"
+      class="backdrop-blur-[40px] border border-[rgb(198,189,189)] py-5"
     >
       <nav class="w-11/12 mx-auto flex justify-between">
         <!-- Navigation bar text content -->
@@ -91,7 +95,7 @@
     <!-- Main Body -->
     <main>
       <!-- Banner Section -->
-      <section class="banner flex py-16 w-11/12 mx-auto justify-between">
+      <section id="banner" class="flex py-16 w-11/12 mx-auto justify-between">
         <!-- Banner content -->
         <div class="banner-content flex flex-col justify-center w-1/2 gap-6">
           <h2 class="text-4xl font-bold">
@@ -109,13 +113,17 @@
               placeholder="Enter Your Name"
             />
             <input
+              id="login-code"
               class="w-1/2 px-3 py-3 border border-[rgba(24,24,27,0.2)] rounded-md"
               type="password"
               placeholder="Enter Login Code"
             />
           </div>
           <div>
-            <button class="btn bg-[#422AD5] rounded-md text-white">
+            <button
+              id="get-started"
+              class="btn bg-[#422AD5] rounded-md text-white"
+            >
               Get Started
             </button>
           </div>
@@ -128,7 +136,7 @@
       </section>
 
       <!-- Learn vocabularies section -->
-      <section id="learn-vocabulary" class="w-11/12 mx-auto">
+      <section id="learn-vocabulary" class="w-11/12 mx-auto mt-48">
         <h2 class="text-4xl font-bold text-center">
           <span class="text-[#00BCFF]">Let's</span> Learn Vocabularies
         </h2>
@@ -137,30 +145,15 @@
           id="lesson-btn-container"
           class="flex justify-center py-9 gap-3"
         ></nav>
-
+        <!-- load spinner -->
+        <div id="loader" class="text-center py-10 col-span-full hidden">
+          <span class="loading loading-bars loading-xl"></span>
+        </div>
         <!-- words container -->
         <div
           id="words-container"
           class="grid grid-cols-3 gap-4 p-4 rounded-3xl bg-[#F8F8F8]"
         >
-          <!-- <div
-            class="card flex flex-col justify-center p-10 gap-5 bg-white rounded-xl"
-          >
-            <div class="card-content text-center flex flex-col gap-4">
-              <h2 class="font-bold text-3xl text-black">Eager</h2>
-              <p class="font-medium text-xl text-black">
-                Meaning /Pronunciation
-              </p>
-              <h2 class="hind-siliguri font-semibold text-3xl">
-                "আগ্রহী / ইগার"
-              </h2>
-            </div>
-            <div class="buttons flex justify-between">
-              <button class="btn bg-[#1a91ff1a] rounded-lg">Details</button>
-              <button class="btn bg-[#1a91ff1a] rounded-lg">Sound</button>
-            </div>
-          </div> -->
-
           <div
             class="error-message col-span-full text-center flex flex-col justify-center items-center py-20 gap-4"
           >
@@ -270,10 +263,11 @@
 
     <!-- Footer Section -->
     <footer
-      class="footer sm:footer-horizontal p-16 mt-48 border-t-3 border-t-[rgb(255,235,235)] flex justify-between"
+      id="footer"
+      class="sm:footer-horizontal p-16 mt-48 border-t-3 border-t-[rgb(255,235,235)] flex justify-between"
     >
       <aside>
-        <div class="flex items-center justify-center">
+        <div class="flex items-center">
           <p class="font-semibold text-xl">English</p>
           <img src="./assets/logo.png" alt="" />
           <p class="tiro-bangla text-xl">জানালা</p>
@@ -315,5 +309,6 @@
     </dialog>
     <!-- script -->
     <script src="./script/index.js"></script>
+    <script src="./script/login.js"></script>
   </body>
 </html>
