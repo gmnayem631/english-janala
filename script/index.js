@@ -35,6 +35,28 @@ function loadWordByLevel(id) {
     });
 }
 
+function loadWordDetails(id) {
+  const url = `https://openapi.programming-hero.com/api/word/${id}`;
+  fetch(url)
+    .then((response) => response.json())
+    .then((data) => displayWordDetails(data.data));
+}
+
+const displayWordDetails = (wordDetails) => {
+  document.getElementById("word_details").showModal();
+  const detailContainer = document.getElementById("details-container");
+  detailContainer.innerHTML = `
+    <div>
+        <h2 class="text-2xl font-bold my-3">${wordDetails.word} (<i class="fa-solid fa-microphone"></i> : ${wordDetails.pronunciation})</h2>
+        <p class="font-bold mb-3">Meaning</p>
+        <p class="mb-3">${wordDetails.meaning}</p>
+        <p class="font-bold mb-3">Example</p>
+        <p class="mb-3">${wordDetails.sentence}</p>
+        <p class="font-bold mb-3">সমার্থক শব্দগুলো</p>
+    </div>
+  `;
+};
+
 function displayCategory(categories) {
   // access the container
   const btnContainer = document.getElementById("lesson-btn-container");
@@ -87,8 +109,9 @@ function displayWord(words) {
               </h2>
             </div>
             <div class="buttons flex justify-between">
-              <button class="btn bg-[#1a91ff1a] rounded-lg">Details</button>
-              <button class="btn bg-[#1a91ff1a] rounded-lg">Sound</button>
+             <i onclick="loadWordDetails(${word.id})" class="fa-solid fa-circle-info bg-[#1a91ff1a] btn rounded-lg text-center"></i>
+              <i class="fa-solid fa-volume-high btn bg-[#1a91ff1a] rounded-lg"></i>
+              
             </div>
           </div>
     `;
@@ -109,4 +132,20 @@ loadLessonBtnCategories();
 //     "word": "Abundant",
 //     "meaning": null,
 //     "pronunciation": "অবানডান্ট"
+// }
+
+// {
+//     "word": "Eager",
+//     "meaning": "আগ্রহী",
+//     "pronunciation": "ইগার",
+//     "level": 1,
+//     "sentence": "The kids were eager to open their gifts.",
+//     "points": 1,
+//     "partsOfSpeech": "adjective",
+//     "synonyms": [
+//         "enthusiastic",
+//         "excited",
+//         "keen"
+//     ],
+//     "id": 5
 // }
