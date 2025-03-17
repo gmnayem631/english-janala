@@ -57,8 +57,16 @@ const displayWordDetails = (wordDetails) => {
   const detailContainer = document.getElementById("details-container");
   const msgNull =
     wordDetails.meaning === null ? "অর্থ নেই" : wordDetails.meaning;
-  //   const msgUndef =
-  //     wordDetails.synonyms === undefined ? "" : wordDetails.synonyms;
+
+  // accessing synonym words
+  const synonymWords = wordDetails.synonyms
+    .map(
+      (synonym) => `
+    <button class="bg-gray-300 py-3 px-4 rounded-lg">${synonym}</button>
+    `
+    )
+    .join("");
+
   detailContainer.innerHTML = `
     <div>
         <h2 class="text-2xl font-bold my-3">${wordDetails.word} (<i class="fa-solid fa-microphone"></i> : ${wordDetails.pronunciation})</h2>
@@ -67,9 +75,8 @@ const displayWordDetails = (wordDetails) => {
         <p class="font-bold mb-3">Example</p>
         <p class="mb-3">${wordDetails.sentence}</p>
         <p class="font-bold mb-3">সমার্থক শব্দগুলো</p>
-        <div class="flex">
-            <button class="btn">${msgUndef}</button>
-        </div>
+        <div class="flex justify-start gap-3 mt-3">${synonymWords}</div>
+        
     </div>
   `;
 };
@@ -128,8 +135,8 @@ function displayWord(words) {
               </h2>
             </div>
             <div class="buttons flex justify-between">
-             <i onclick="loadWordDetails(${word.id})" class="fa-solid fa-circle-info bg-[#1a91ff1a] btn rounded-lg text-center"></i>
-              <i class="fa-solid fa-volume-high btn bg-[#1a91ff1a] rounded-lg"></i>
+             <i onclick="loadWordDetails(${word.id})" class="fa-solid fa-circle-info bg-[#1a91ff1a] btn rounded-lg"></i>
+              <i onclick="pronounceWord('${word.word}')" class="fa-solid fa-volume-high btn bg-[#1a91ff1a] rounded-lg"></i>
               
             </div>
           </div>
@@ -139,33 +146,11 @@ function displayWord(words) {
   hideLoader();
 }
 
+// speak vocabularies
+function pronounceWord(word) {
+  const utterance = new SpeechSynthesisUtterance(word);
+  utterance.lang = "en-EN";
+  window.speechSynthesis.speak(utterance);
+}
+
 loadLessonBtnCategories();
-
-// Button Category
-// {id: 101,
-// level_no: 1,
-// lessonName: 'Basic Vocabulary'}
-
-// {
-//     "id": 1,
-//     "level": 3,
-//     "word": "Abundant",
-//     "meaning": null,
-//     "pronunciation": "অবানডান্ট"
-// }
-
-// {
-//     "word": "Eager",
-//     "meaning": "আগ্রহী",
-//     "pronunciation": "ইগার",
-//     "level": 1,
-//     "sentence": "The kids were eager to open their gifts.",
-//     "points": 1,
-//     "partsOfSpeech": "adjective",
-//     "synonyms": [
-//         "enthusiastic",
-//         "excited",
-//         "keen"
-//     ],
-//     "id": 5
-// }
