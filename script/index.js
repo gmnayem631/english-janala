@@ -128,16 +128,15 @@ function displayWord(words) {
             <div class="card-content text-center flex flex-col gap-4">
               <h2 class="font-bold text-3xl text-black">${word.word}</h2>
               <p class="font-medium text-xl text-black">
-                Meaning /Pronunciation
+                Meaning / Pronunciation
               </p>
               <h2 class="hind-siliguri font-semibold text-3xl">
                 "${msg} / ${word.pronunciation}"
               </h2>
             </div>
-            <div class="buttons flex justify-between">
-             <i onclick="loadWordDetails(${word.id})" class="fa-solid fa-circle-info bg-[#1a91ff1a] btn rounded-lg"></i>
-              <i onclick="pronounceWord('${word.word}')" class="fa-solid fa-volume-high btn bg-[#1a91ff1a] rounded-lg"></i>
-              
+            <div class="buttons flex justify-between items-center">
+               <div class="bg-[#1a91ff1a] h-10 w-10 flex justify-center items-center btn rounded-lg p-5"> <i onclick="loadWordDetails(${word.id})" class="fa-solid fa-circle-info"></i></div>
+                <div class="bg-[#1a91ff1a] h-10 w-10 flex justify-center items-center btn rounded-lg p-5"><i onclick="pronounceWord('${word.word}')" class="fa-solid fa-volume-high"></i></div>
             </div>
           </div>
     `;
