@@ -22,11 +22,9 @@ Check out the live demo here:
 
 - HTML  
 - CSS  
-- JavaScript  
+- JavaScript
+- Document Object Model (DOM)
+- API
 - Hosted on [Surge.sh](https://surge.sh/)
 
-## How to Run Locally
 
-1. Clone the repository:  
-   ```bash
-   git clone <your-repository-url>
