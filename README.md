@@ -1,6 +1,5 @@
 # English Janala
 
-*(Replace with actual screenshot URL if available)*
 
 ## Project Overview  
 English Janala is an interactive platform designed to help learners improve their English skills through structured lessons, vocabulary exercises, and FAQs on JavaScript concepts. The site focuses on delivering clear, concise content to boost language proficiency.
