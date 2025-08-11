@@ -23,7 +23,7 @@ No external dependencies; pure front-end project.
 ## Running Locally  
 1. Clone the repository:  
    ```bash
-   git clone <your-repository-url>
+   git clone https://github.com/gmnayem631/english-janala.git
 
 2. Open index.html in your preferred browser.
 
